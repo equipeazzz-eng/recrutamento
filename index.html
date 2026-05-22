@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-br" style="background-color: #0a0505;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipe AZ - Recrutamento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0505;
+            --bg-gradient: radial-gradient(circle at center, #1c0a0a 0%, #050202 100%);
+            --card-bg: rgba(15, 10, 10, 0.85);
+            --card-border: rgba(255, 255, 255, 0.03);
+            --primary-red: #ff1e1e;
+            --btn-gradient: linear-gradient(180deg, #8b0000 0%, #500000 100%);
+            --btn-dark-grey: #222222;
+            --btn-dark-grey-hover: #333333;
+            --text-main: #ffffff;
+            --text-muted: #999999;
+        }
+
+        html, body {
+            background-color: var(--bg-color);
+            background-image: var(--bg-gradient);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            position: relative;
+        }
+
+        .site-brand {
+            position: fixed;
+            top: 25px;
+            left: 30px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            user-select: none;
+            z-index: 9999;
+        }
+
+        .site-brand span {
+            color: var(--primary-red);
+        }
+
+        .main-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 20px 20px 20px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            width: 100%;
+            max-width: 550px;
+            padding: 45px 40px 40px 40px;
+            border-radius: 16px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            position: relative;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .progress-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 20%;
+            background: var(--primary-red);
+            box-shadow: 0 0 10px var(--primary-red);
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .logo-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #ffffff;
+            line-height: 1;
+        }
+
+        .logo-symbol {
+            color: var(--primary-red);
+            font-size: 2.4rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            line-height: 1;
+            text-shadow: 0 0 15px rgba(255, 30, 30, 0.4);
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-left: 3px solid var(--primary-red);
+            padding-left: 12px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px 0;
+            font-size: 0.9rem;
+        }
+
+        .faq-q {
+            color: var(--primary-red);
+            font-weight: 700;
+            margin-right: 5px;
+        }
+
+        .faq-a { color: #ccc; }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus { border-color: var(--primary-red); outline: none; }
+        select option { background: #111; color: white; }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            box-sizing: border-box;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            height: 48px;
+        }
+
+        .btn-next {
+            background: var(--btn-gradient);
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-copy {
+            background: var(--btn-dark-grey);
+            color: #ffffff;
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-copy:hover { 
+            background: var(--btn-dark-grey-hover); 
+        }
+
+        .btn-back { 
+            background: rgba(255,255,255,0.08); 
+            color: white; 
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .btn-back:hover { background: rgba(255,255,255,0.15); }
+
+        .btn-reset { background: #333; color: white; }
+        .btn-reset:hover { background: #444; }
+
+        .btn-row { 
+            display: flex; 
+            gap: 12px; 
+            margin-top: 20px; 
+            width: 100%;
+        }
+        
+        .btn-row button {
+            flex: 1;
+            margin-top: 0;
+        }
+
+        .output-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            margin-top: 12px;
+            color: #ffffff;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="site-brand">Equipe <span>ΛZ</span></div>
+
+<div class="main-container">
+    <div class="card">
+        <div class="progress-container">
+            <div id="pBar" class="progress-bar"></div>
+        </div>
+
+        <div class="logo-container">
+            <div class="logo-text">EQUIPE</div>
+            <div class="logo-symbol">ΛZ</div>
+        </div>
+
+        <div id="step0">
+            <h3>Questionário de Regras</h3>
+            <div class="faq-item"><span class="faq-q">1 – VDM:</span> <span class="faq-a">Veículo como arma.</span></div>
+            <div class="faq-item"><span class="faq-q">2 – RDM:</span> <span class="faq-a">Matar sem motivo.</span></div>
+            <div class="faq-item"><span class="faq-q">3 – CL:</span> <span class="faq-a">Desconectar em ação.</span></div>
+            <div class="faq-item"><span class="faq-q">4 – Dark RP:</span> <span class="faq-a">Assalto sem motivo.</span></div>
+            <div class="faq-item"><span class="faq-q">5 – Power Gaming:</span> <span class="faq-a">Abuso de poder.</span></div>
+            <div class="faq-item"><span class="faq-q">6 – Metagaming:</span> <span class="faq-a">Informação externa.</span></div>
+            <button class="btn-next" onclick="goTo(1)">Compreendi e Concordo</button>
+        </div>
+
+        <div id="step1" class="hidden">
+            <h3>Etapa 1: Cargos</h3>
+            <input type="number" id="passaporte" placeholder="Passaporte">
+            <input type="text" id="discordID" placeholder="ID Avançado Discord">
+            <select id="equipe">
+                <option value="">Escolha a equipe</option>
+                <option value="1411447108531392685" data-nome="AZA">Zaralho AZA</option>
+                <option value="1407160619534123049" data-nome="AZB">Zaralho AZB</option>
+                <option value="1399496016465498207" data-nome="AZO">Zaralho AZO</option>
+            </select>
+            <button class="btn-next" onclick="genCargos()">Gerar Cargos</button>
+            <div id="boxCargos" class="hidden">
+                <div class="output-box" id="outCargos1"></div>
+                <button class="btn-copy" onclick="copy('outCargos1')">Copiar Junior</button>
+                <div class="output-box" id="outCargos2"></div>
+                <button class="btn-copy" onclick="copy('outCargos2')">Copiar Equipe</button>
+                <div class="btn-row">
+                    <button class="btn-back" onclick="goTo(0)">Voltar</button>
+                    <button class="btn-next" onclick="validaEtapa1()">Próxima Etapa</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="step2" class="hidden">
+            <h3>Etapa 2: Regras</h3>
+            <button class="btn-next" onclick="genRegras()">Gerar Texto de Regras</button>
+            <div id="boxRegras" class="hidden">
+                <div class="output-box" id="outRegras"></div>
+                <button class="btn-copy" onclick="copy('outRegras')">Copiar Regras</button>
+                <div class="btn-row">
+                    <button class="btn-back" onclick="goTo(1)">Voltar</button>
+                    <button class="btn-next" onclick="validaEtapa2()">Próxima Etapa</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="step3" class="hidden">
+            <h3>Etapa 3: Nome do Recruta</h3>
+            <input type="text" id="nomeRecruta" placeholder="Nome Completo">
+            <button class="btn-next" onclick="genNome()">Gerar Nome Formatado</button>
+            <div id="boxNome" class="hidden">
+                <div class="output-box" id="outNome"></div>
+                <button class="btn-copy" onclick="copy('outNome')">Copiar Nome</button>
+                <div class="btn-row">
+                    <button class="btn-back" onclick="goTo(2)">Voltar</button>
+                    <button class="btn-next" onclick="validaEtapa3()">Próxima Etapa</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="step4" class="hidden">
+            <h3>Etapa Final: Controle Staff</h3>
+            <button class="btn-next" onclick="genMencoes()">Gerar Bloco de Menção</button>
+            <div id="boxMencoes" class="hidden">
+                <div class="output-box" id="outMencoes"></div>
+                <button class="btn-copy" onclick="copy('outMencoes')">Copiar Bloco Final</button>
+                <div class="btn-row">
+                    <button class="btn-back" onclick="goTo(3)">Voltar</button>
+                    <button class="btn-reset" onclick="resetAll()">Finalizar</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const prefixos = {
+        "1411447108531392685": "AZA-T", 
+        "1407160619534123049": "AZB-T",
+        "1399496016465498207": "AZO-T"
+    };
+
+    const templatesMencoes = {
+        "1411447108531392685": (id) => `Nome: <@${id}>\nPasta: <@&1411447108531392685>\nCargo: <@&1399496590258995383>\n<@&1399495564286234624> <@&1399495585152634884> <@&1399495622494650460> <@&1413295014108205087>`,
+        "1407160619534123049": (id) => `Nome: <@${id}>\npasta: <@&1407160619534123049>\nCargo: <@&1399495682154561678>\n<@&1413295014108205087> <@&1399495585152634884> <@&1399495564286234624> <@&1399495622494650460>`,
+        "1399496016465498207": (id) => `Nome: <@${id}>\nPasta: <@&1399496016465498207>\nCargo: <@&1399496590258995383>\n<@&1413295014108205087> <@&1399495622494650460> <@&1399495564286234624>`
+    };
+
+    let cargosGerados = false;
+    let rulesGeradas = false;
+    let nomeGerado = false;
+
+    function goTo(step) {
+        for(let i=0; i<=4; i++) {
+            const el = document.getElementById('step'+i);
+            if(el) el.classList.add('hidden');
+        }
+        document.getElementById('step'+step).classList.remove('hidden');
+        
+        let progresso = 20;
+        if (step === 1) progresso = 40;
+        if (step === 2) progresso = 60;
+        if (step === 3) progresso = 80;
+        if (step === 4) progresso = 100;
+        
+        document.getElementById('pBar').style.width = progresso + "%";
+    }
+
+    function validaEtapa1() {
+        const id = document.getElementById('discordID').value;
+        const eq = document.getElementById('equipe').value;
+        const pass = document.getElementById('passaporte').value;
+
+        if(!id || !eq || !pass || !cargosGerados) {
+            alert("Por favor, preencha o Passaporte, o ID do Discord, selecione a Equipe e clique em 'GERAR CARGOS' antes de avançar!");
+            return;
+        }
+        goTo(2);
+    }
+
+    function validaEtapa2() {
+        if(!rulesGeradas) {
+            alert("Clique no botão 'GERAR TEXTO DE REGRAS' antes de avançar para a próxima etapa!");
+            return;
+        }
+        goTo(3);
+    }
+
+    function validaEtapa3() {
+        if(!nomeGerado) {
+            alert("Clique no botão 'GERAR NOME FORMATADO' antes de avançar para a etapa final!");
+            return;
+        }
+        goTo(4);
+    }
+
+    function genCargos() {
+        const id = document.getElementById('discordID').value;
+        const eq = document.getElementById('equipe').value;
+        const pass = document.getElementById('passaporte').value;
+        
+        if(!id || !eq || !pass) {
+            alert("Preencha o Passaporte, o ID Avançado do Discord e escolha uma Equipe!");
+            return;
+        }
+        
+        document.getElementById('outCargos1').innerText = `!addcargo 1399496590258995383 ${id}`;
+        document.getElementById('outCargos2').innerText = `!addcargo ${eq} ${id}`;
+        document.getElementById('boxCargos').classList.remove('hidden');
+        cargosGerados = true;
+    }
+
+    function genRegras() {
+        const txt = `O que é VDM? → Usar veículo como arma.\nO que é RDM? → Matar sem motivo.\nO que é CL? → Desconectar em ação.\nO que é Dark RP? → Assalto sem motivo.\nO que é Power Gaming? → Abuso de poder.\nO que é Metagaming? → Info externa.`;
+        document.getElementById('outRegras').innerText = txt;
+        document.getElementById('boxRegras').classList.remove('hidden');
+        rulesGeradas = true;
+    }
+
+    function genNome() {
+        const nome = document.getElementById('nomeRecruta').value;
+        const pass = document.getElementById('passaporte').value;
+        const eq = document.getElementById('equipe').value;
+        
+        if(!nome) {
+            alert("Por favor, digite o Nome Completo do recruta!");
+            return;
+        }
+        
+        const formatado = `${prefixos[eq]} | ${nome.toUpperCase()} | ${pass}`;
+        document.getElementById('outNome').innerText = formatado;
+        document.getElementById('boxNome').classList.remove('hidden');
+        nomeGerado = true;
+    }
+
+    function genMencoes() {
+        const id = document.getElementById('discordID').value;
+        const eq = document.getElementById('equipe').value;
+        
+        if(!id || !eq) {
+            alert("Erro nos dados coletados. Volte para a Etapa 1 e certifique-se de definir a Equipe e o ID.");
+            return;
+        }
+
+        const resultadoFinal = templatesMencoes[eq](id);
+        
+        document.getElementById('outMencoes').innerText = resultadoFinal;
+        document.getElementById('boxMencoes').classList.remove('hidden');
+    }
+
+    function copy(id) {
+        navigator.clipboard.writeText(document.getElementById(id).innerText);
+        alert("Copiado com sucesso! ✅");
+    }
+
+    function resetAll() { location.reload(); }
+</script>
+</body>
+</html>
